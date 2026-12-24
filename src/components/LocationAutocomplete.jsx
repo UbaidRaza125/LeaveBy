@@ -35,7 +35,7 @@ export default function LocationAutocomplete({
           setSearchState({ query, results: [], loading: false, error: requestError.message })
         }
       }
-    }, 320)
+    }, 550)
 
     return () => {
       clearTimeout(timerId)

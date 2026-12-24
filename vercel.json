@@ -1,8 +1,0 @@
-{
-  "rewrites": [
-    {
-      "source": "/api/photon",
-      "destination": "https://photon.komoot.io/api/"
-    }
-  ]
-}
