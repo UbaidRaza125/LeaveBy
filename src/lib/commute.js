@@ -9,7 +9,8 @@ export const VEHICLES = [
 ]
 
 export async function searchPhoton(query, signal) {
-  const url = new URL('https://photon.komoot.io/api/')
+  const photonEndpoint = import.meta.env.PROD ? '/api/photon' : 'https://photon.komoot.io/api/'
+  const url = new URL(photonEndpoint, window.location.origin)
   url.searchParams.set('q', query)
   url.searchParams.set('lat', String(KARACHI.lat))
   url.searchParams.set('lon', String(KARACHI.lng))

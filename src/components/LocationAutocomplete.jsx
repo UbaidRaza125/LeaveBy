@@ -99,6 +99,9 @@ export default function LocationAutocomplete({
           ))}
         </div>
       )}
+      {!loading && !error && stateMatchesQuery && query.length >= 3 && !results.length && (
+        <span className="field-hint location-no-results" role="status">No Karachi suggestions found. Try a more specific area.</span>
+      )}
       {error && <span className="field-error" role="alert">{error}</span>}
       {fieldError && <span className="field-error" role="alert">{fieldError}</span>}
     </div>

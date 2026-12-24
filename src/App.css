@@ -5064,6 +5064,13 @@
   outline-offset: 2px;
 }
 
+#root .location-no-results {
+  display: block;
+  margin: 5px 2px 0;
+  color: #64748b;
+  font-size: 9px;
+}
+
 #root .chat-message--model {
   white-space: normal;
 }

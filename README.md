@@ -35,6 +35,7 @@ To allow Rickshaw history entries and save exact route coordinates for reliable 
 ## Estimate notes
 
 - Photon suggestions are biased to Karachi; OSRM provides the driving-distance and duration baseline.
+- Vercel production routes Photon autocomplete through the same-origin rewrite in `vercel.json`; local development calls Photon directly.
 - Bike, rickshaw, bus, and car times/fare cards use simple illustrative MVP estimates. They are not live operator quotes or public-transit schedules.
 - Peak multipliers are applied to the requested arrival time in Asia/Karachi (07:30–10:30 and 17:00–20:30).
 - Gemini 3.5 Flash Lite assistant answers in the user's Urdu or Roman Urdu style and should not be treated as live traffic or transit information.
