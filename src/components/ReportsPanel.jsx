@@ -22,10 +22,11 @@ export default function ReportsPanel({
   const [type, setType] = useState('delay')
   const [note, setNote] = useState('')
   const [formError, setFormError] = useState('')
+  const localOnly = error?.includes('this device') || error?.includes('on this device')
   const freshness = reports[0]
     ? `Updated ${formatRelativeTime(reports[0].created_at)}`
     : error
-      ? 'Feed unavailable'
+      ? localOnly ? 'Local-only fallback' : 'Feed unavailable'
       : loading
         ? 'Checking reports…'
         : 'No reports yet'
@@ -101,7 +102,7 @@ export default function ReportsPanel({
           onChange={(event) => setNote(event.target.value)}
           maxLength={180}
         />
-        {(formError || error) && <p className="field-error" role="alert">{formError || error}</p>}
+        {formError && <p className="field-error" role="alert">{formError}</p>}
       </form>
 
       <div className="feed-heading"><span>Latest reports</span><span>{reports.length > 0 ? `${reports.length} updates · ${freshness}` : freshness}</span></div>
@@ -122,6 +123,7 @@ export default function ReportsPanel({
                 <span className={`report-type report-type--${definition?.tone || 'green'}`}>
                   {definition?.label || report.report_type}
                 </span>
+                {report.local_only && <small>Saved on this device only</small>}
                 {report.note && <p>{report.note}</p>}
               </div>
             </article>
@@ -129,7 +131,7 @@ export default function ReportsPanel({
         })}
         {!reports.length && !loading && <p className="feed-empty">No commuter updates yet. Share the first one.</p>}
       </div>
-      <p className="report-footnote">Community-submitted updates. Please use your judgement.</p>
+      <p className="report-footnote">{error || 'Community-submitted updates. Please use your judgement.'}</p>
     </section>
   )
 }

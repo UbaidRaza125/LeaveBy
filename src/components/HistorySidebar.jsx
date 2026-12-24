@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { formatKarachiDateTime, formatRelativeTime } from '../lib/commute'
 import Icon from './Icon'
 import LocationAutocomplete from './LocationAutocomplete'
-import ProfileMenu from './ProfileMenu'
 
 function displayLeaveBy(value) {
   const date = new Date(value)
@@ -21,9 +20,6 @@ export default function HistorySidebar({
   onSaveLocation,
   onDeleteLocation,
   onDeleteHistory,
-  email,
-  onSignOut,
-  signingOut,
   labels,
 }) {
   const [formOpen, setFormOpen] = useState(false)
@@ -68,7 +64,6 @@ export default function HistorySidebar({
         <button className="collapsed-tool" type="button" onClick={onToggle} title={labels.savedPlaces}>
           <Icon name="bookmark" />
         </button>
-        <ProfileMenu variant="collapsed" email={email} onSignOut={onSignOut} signingOut={signingOut} />
       </aside>
     )
   }
@@ -205,9 +200,6 @@ export default function HistorySidebar({
           {!history.length && !loading && <p className="sidebar-empty">Your saved trip calculations will show up here.</p>}
         </div>
       </section>
-      <div className="sidebar-profile-footer">
-        <ProfileMenu variant="sidebar" email={email} onSignOut={onSignOut} signingOut={signingOut} />
-      </div>
     </aside>
   )
 }
